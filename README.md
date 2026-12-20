@@ -1,2 +1,2 @@
-# Anusnekhaa.github.io
+# Anusnekhaa Narendran
 This is my personal page.
