@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: title, description, name -->
+<title>Anusnekhaa Narendran</title>
+<meta name="description" content="Anusnekhaa Narendran – Controls Engineer @ Caterpillar Inc working on Programmable Logic Controllers (PLCs)">
+<meta property="og:title" content="Your Name">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet">
+<!-- Icons: Font Awesome (GitHub, LinkedIn, X, Bluesky, email) and Academicons (ORCID, Scholar, Semantic Scholar) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+<style>
+  :root {
+    --bg: #ffffff; --text: #1f2328; --muted: #6a737d; --line: #e3e6ea; --accent: #2e8b2e; --card: #f6f7f9;
+    --font: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --slab: "Roboto Slab", Georgia, serif;
+  }
+  :root[data-theme="dark"] { --bg: #1c1c1d; --text: #e6e6e6; --muted: #a0a7b0; --line: #35373a; --accent: #5fc45f; --card: #27282a; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.65; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* Top bar */
+  .bar { border-bottom: 1px solid var(--line); background: var(--bg); }
+  .bar .in { max-width: 930px; margin: 0 auto; padding: .8rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem 1rem; flex-wrap: wrap; }
+  .social, .menu { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .social a { color: var(--text); font-size: 1.6rem; line-height: 1; }
+  .social a:hover { color: var(--accent); text-decoration: none; }
+  .menu a { color: var(--text); font-size: 1.1rem; font-weight: 300; border-bottom: 2px solid transparent; }
+  .menu a:hover { text-decoration: none; border-bottom-color: var(--line); }
+  .menu a.active { color: var(--accent); }
+  #theme { background: none; border: 0; color: var(--text); font-size: 1.25rem; cursor: pointer; padding: .2rem .3rem; }
+  #theme .sun { display: none; }
+  :root[data-theme="dark"] #theme .sun { display: inline; }
+  :root[data-theme="dark"] #theme .moon { display: none; }
+
+  /* Slideshow stage */
+  .stage { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+  .slide {
+    position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain;
+    opacity: 0; visibility: hidden;
+    transition: transform .6s cubic-bezier(.22,.8,.3,1), opacity .45s ease, visibility 0s .6s;
+  }
+  .slide.before { transform: translateX(-14%); }
+  .slide.after  { transform: translateX(14%); }
+  .slide.active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .wrap { max-width: 930px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+
+  h1 { font-family: var(--slab); font-weight: 300; font-size: 2.6rem; margin: 0 0 1.5rem; line-height: 1.15; }
+  h1 b { font-weight: 700; }
+  h2 { font-family: var(--slab); font-weight: 400; font-size: 1.8rem; margin: 0 0 1.25rem; padding-bottom: .4rem; border-bottom: 1px solid var(--line); }
+
+  /* About */
+  .profile { float: right; width: clamp(180px, 28vw, 320px); margin: 0 0 1rem 2rem; }
+  .profile img { width: 100%; height: auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  .profile .ph { width: 100%; aspect-ratio: 1; border-radius: 8px; }
+  .profile .ph { display: grid; place-items: center; background: var(--card); color: var(--muted); font-family: var(--slab); font-size: 3rem; }
+  .profile figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .bio::after { content: ""; display: block; clear: both; }
+  .bio p { margin: 0 0 1rem; }
+
+  /* News */
+  .news { width: 100%; border-collapse: collapse; }
+  .news th { width: 7.5rem; text-align: left; vertical-align: top; font-weight: 700; padding: .5rem .5rem .5rem 0; white-space: nowrap; }
+  .news td { padding: .5rem 0; }
+
+  /* Publications */
+  .pubs { list-style: none; margin: 0; padding: 0; }
+  .pub { display: grid; grid-template-columns: 110px 1fr; gap: 1.25rem; margin-bottom: 1.75rem; }
+  .badge { display: block; text-align: center; color: #fff; font-size: .8rem; font-weight: 700; padding: .3rem .4rem; border-radius: 6px; height: fit-content; }
+  .badge:hover { text-decoration: none; filter: brightness(1.1); }
+  .pub .title { font-weight: 700; }
+  .pub .authors, .pub .venue { color: var(--muted); font-size: .95rem; }
+  .pub .authors em { color: var(--text); font-style: normal; font-weight: 700; }
+  .press { font-size: .9rem; margin-top: .15rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .btns a, .btns button { font: inherit; font-size: .8rem; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; color: var(--text); background: none; border: 1px solid var(--line); border-radius: 4px; padding: .15rem .6rem; cursor: pointer; }
+  .btns a:hover, .btns button:hover { background: var(--accent); color: #fff; border-color: var(--accent); text-decoration: none; }
+  .abs { display: none; margin-top: .75rem; padding: .9rem 1rem; background: var(--card); border-left: 3px solid var(--accent); border-radius: 4px; font-size: .95rem; }
+  .abs.open { display: block; }
+
+  /* Projects */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.2rem; }
+  .card h3 { font-family: var(--slab); margin: 0 0 .3rem; font-size: 1.1rem; }
+  .card p { margin: 0 0 .6rem; color: var(--muted); font-size: .95rem; }
+
+  /* Slide controls */
+  .ctrl { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: .5rem 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  .ctrl .mid { display: flex; align-items: center; gap: .6rem; }
+  .ctrl .count { justify-self: end; }
+  .arrow { background: none; border: 1px solid var(--line); color: var(--text); width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer; }
+  .arrow:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .arrow:disabled { opacity: .35; cursor: default; }
+  .nextbtn { display: inline-flex; align-items: center; gap: .5rem; height: 2rem; padding: 0 .9rem; font: inherit; font-size: .85rem; font-weight: 500; color: var(--text); background: none; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+  .nextbtn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* First-visit hint */
+  .hint { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 5; display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 1rem; font: inherit; font-size: .9rem; color: var(--text); background: var(--bg); border: 1px solid var(--accent); border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.18); cursor: pointer; transition: opacity .4s ease, visibility 0s; }
+  .hint i { color: var(--accent); animation: nudge 1.4s ease-in-out infinite; }
+  .hint.gone { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
+  @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .hint i { animation: none; } }
+  .dots { display: flex; gap: .45rem; }
+  .dot { width: .6rem; height: .6rem; padding: 0; border-radius: 999px; border: 0; background: var(--line); cursor: pointer; transition: width .3s, background .3s; }
+  .dot.active { width: 1.6rem; background: var(--accent); }
+
+  @media (max-width: 640px) {
+    .profile { float: none; margin: 0 auto 1.5rem; width: min(270px, 80%); }
+    .pub { grid-template-columns: 1fr; gap: .5rem; }
+    .badge { width: fit-content; padding: .2rem .8rem; }
+    h1 { font-size: 2.1rem; }
+    .ctrl { grid-template-columns: 1fr; justify-items: center; }
+    .ctrl .copy, .ctrl .count { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .slide, .dot { transition: none; } }
+</style>
+<script>
+  // Apply saved or system theme before paint
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "light") t = "dark"; // dark by default; light only if the visitor chose it
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="in">
+    <!-- EDIT: replace each link; delete any icon you don't need -->
+    <div class="social">
+      <a href="mailto:l.n.anusnekhaa@gmail.com" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a> 
+      <a href="https://github.com/Anusnekhaa" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/anusnekhaa-narendran" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+    </div>
+    <nav class="menu" aria-label="Sections">
+      <a href="#about" data-go="0">About</a>
+      <a href="#publications" data-go="2">Publications</a>
+      <a href="#projects" data-go="3">Projects</a>
+      <a href="#news" data-go="1">News</a>
+      <a href="https://drive.google.com/file/d/1xTTwkJYZQP2cBuAZWq-9AX6LMvqeFrcs/view?usp=sharing" target="_blank">CV</a>
+      <button id="theme" type="button" title="Change theme" aria-label="Change theme">
+        <i class="fa-solid fa-moon moon"></i><i class="fa-solid fa-sun sun"></i>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+
+  <!-- Slide 1 -->
+  <section class="slide" id="about" aria-label="About">
+    <div class="wrap">
+      <!-- EDIT: first name is bold by design -->
+      <h1><b>Anusnekhaa</b> Narendran</h1>
+      <div class="bio">
+        <figure class="profile">
+          <!-- EDIT: add your photo as profile.jpg next to index.html -->
+          <img src="anu3.png" alt="Photo of Your Name" onerror="this.outerHTML='<div class=&quot;ph&quot; aria-hidden=&quot;true&quot;>YN</div>'">
+          <figcaption>Chennai, India</figcaption>
+        </figure>
+        <p>I’m a Controls Engineer at <a href="https://www.caterpillar.com/" target="_blank" rel="noopener">Caterpillar Inc.</a>, working with Programmable Logic Controllers (PLCs) for <a href="https://www.solarturbines.com/en_US.html" target="_blank" rel="noopener">Solar Turbines</a> compressor and genset packages. Previously, I completed my Bachelors’s at <a href="https://www.caterpillar.com/" target="_blank" rel="noopener">MIT, Anna University</a>, in the Department of Electronics and Communication Engineering.</p>
+        <p>My research interests include cyber-physical systems, resilient-by-design industrial control systems, and fault diagnosis. I am driven to develop autonomous physical systems that continue to operate reliably when the data behind its decisions is uncertain, corrupted, or adversarially manipulated.</p>
+        <p>In my free time, I enjoy DIY bookmaking. I'm also into following discussions around climate change and its impact. Feel free to reach out to <a href="mailto:l.n.anusnekhaa@gmail.com">me</a> if you’d like to chat. Here is my <a href="https://drive.google.com/file/d/1xTTwkJYZQP2cBuAZWq-9AX6LMvqeFrcs/view?usp=sharing" target="_blank">CV</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2 -->
+  <section class="slide" id="news" aria-label="News">
+    <div class="wrap">
+      <h2>News</h2>
+      <table class="news">
+        <tr><th scope="row">Oct 2026</th><td>Our paper, titled, <em>“Network and Resource - Aware Adaptive Authenticated Encryption for Real-Time Multimedia in Mobile Networks”</em> is under review at the Scientific Reports journal by Springer Nature.</td></tr>
+        <tr><th scope="row">Jul 2025</th><td>Joined as a FTE in <a href="https://www.solarturbines.com/en_US.html" target="_blank" rel="noopener">Solar Turbines</a>, a subsidiary of Caterpillar Inc.</td></tr>
+        <tr><th scope="row">Jan 2025</th><td>Joined as a PLC intern in <a href="https://www.caterpillar.com/" target="_blank" rel="noopener">Caterpillar Inc</a>.</td></tr>
+        <tr><th scope="row">Jun 2024</th><td>Joined as a Web Developer Intern at <a href="https://www.gascgobi.ac.in/" target="_blank" rel="noopener">GASC, Bharathiyar University</a> for a passion project of making their college website responsive.</td></tr>
+        <tr><th scope="row">Nov 2024</th><td>Our paper, titled, <em>“Implementation of Grover’s search using Qiskit”</em> was recognized as the Best Paper in the <em>National Conference on Signal Conditioning and Communication Engineering Systems (NCSCCES - 24)</em>.</td></tr>
+        <tr><th scope="row">Apr 2024</th><td>Our paper on Phase-Locked Loops was published in the proceedings of the, <em>"16th National Conference on Signal Processing, Communication and VLSI Design (NCSCV'24)"</em>.</td></tr>
+        <tr><th scope="row">Nov 2023</th><td>Our paper, titled, <em>“Fingerprint-based Security System for Mitigating Voting Corruption”</em> was accepted in the, <em>"IEEE International Conference on Next Generation Electronics (NEleX 2023)"</em>.</td></tr>
+        <tr><th scope="row">Jul 2023</th><td>Joined as a summer intern at the startup <a href="https://www.ynos.in/startup/mayagreens-358372" target="_blank" rel="noopener">Mayagreens</a> in the embedded systems domain.</td></tr>
+      </table> 
+    </div>
+  </section>
+
+  <!-- Slide 3: one <li class="pub"> per paper; change badge colour inline -->
+  <section class="slide" id="publications" aria-label="Publications">
+    <div class="wrap">
+      <h2>Publications</h2>
+      <ol class="pubs">
+        <li class="pub">
+          <a class="badge" style="background:#b31b1b">Scientific Reports, 2026</a>
+          <div>
+            <div class="title">Network and Resource - Aware Adaptive Authenticated Encryption for Real-Time Multimedia in Mobile Networks</div>
+            <div class="authors">L. Rajesh, <em>L.N.Anusnekhaa</em>, M. J. Reshmi, S. Gokul Raj</div>
+            <div class="venue">Under Review, Oct 2026.</div>
+            <div class="btns">
+              <button type="button" data-abs="a2" aria-expanded="false">Abs</button>
+              <a href="https://drive.google.com/file/d/1oq8_vAEdxCMaU8uMPjGD7NGpKiUneWqF/view?usp=sharing" target="_blank" rel="noopener">PDF</a>
+            </div>
+            <div class="abs" id="a2">Presents a Network- and Resource-Aware Adaptive Authenticated Encryption (NRA-AAE) framework that dynamically selects between AES-256-GCM and ChaCha20-Poly1305 for real-time multimedia communication.</div>
+          </div>
+        </li>
+        <li class="pub">
+          <a class="badge" style="background:#2e7d32">NCSCV'24</a>
+          <div>
+            <div class="title">Implementation of Second-Order Phase-Locked Loop for High-Frequency Signal Tracking</div>
+            <div class="authors"><em>L.N. Anusnekhaa</em>, A. Boomika, M. J. Reshmi, and M. S. Vinotheni</div>
+            <div class="venue"><em>In Proceedings of 16th National Conference on Signal Processing, Communication and VLSI Design</em>, Apr 2024.</div>
+            <div class="btns">
+              <button type="button" data-abs="a1" aria-expanded="false">Abs</button>
+              <a href="https://doi.org/10.5281/zenodo.22057846" target="_blank" rel="noopener">DOI</a>
+            </div>
+            <div class="abs" id="a1">Introduces a second-order phase-locked loop (PLL) specifically designed for high-frequency signal tracking tasks, covering its design, implementation, and performance assessment. The PLL architecture is meticulously optimized to 
+improve tracking accuracy and swiftly respond to frequency changes.</div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Slide 4 -->
+  <section class="slide" id="projects" aria-label="Projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card"><h3>Phase II: AI-Driven Dynamic Testing for IoT Device Security: Detection of Network Attacks</h3><p>Explores AI-driven detection and classification of network attacks in IoT environments. Combines network-traffic simulation, packet capture, flow-feature extraction, deep-learning models, and Flask-based inference applications.</p><a href="https://github.com/Anusnekhaa/AI-Driven-Dynamic-Testing-for-IoT-Device-Security" target="_blank" rel="noopener">View on GitHub</a></div>
+        <div class="card"><h3>Phase I: Network Vulnerability Analysis - Deep Learning-based Detection of Network Attacks</h3><p>Presents a network attack detection and classification framework combining network traffic analysis, attack simulation, machine learning, and a Double Deep Q-Network (DDQN).</p><a href="https://github.com/Anusnekhaa/Network-Vulnerability-Analysis---Deep-Learning-based-Detection-of-Network-Attacks" target="_blank" rel="noopener">View on GitHub</a></div>
+        <div class="card"><h3>IoT Hub for Traffic Management System using Azure</h3><p>Designed to monitor vehicle proximity and demonstrate traffic-light control using sensor data.</p><a href="https://github.com/Anusnekhaa/IoT-Hub-for-Traffic-Management-System-using-Azure" target="_blank" rel="noopener">View on GitHub</a></div>
+      </div>
+    </div>
+  </section>
+
+  <button class="hint" id="hint" type="button">Scroll down or press → to explore <i class="fa-solid fa-chevron-down"></i></button>
+</main>
+
+<footer class="ctrl">
+  <span class="copy">© <span id="year"></span> Anusnekhaa Narendran</span>
+  <div class="mid">
+    <button class="arrow" id="prev" type="button" aria-label="Previous section"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="dots" id="dots"></div>
+    <button class="nextbtn" id="next" type="button"><span id="nextlabel"></span><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+  <span class="count" id="count"></span>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Theme toggle
+  document.getElementById("theme").addEventListener("click", function () {
+    var root = document.documentElement;
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  // Abstract toggles
+  document.querySelectorAll("[data-abs]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var open = document.getElementById(btn.dataset.abs).classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+    });
+  });
+
+  // Slideshow
+  var slides = [].slice.call(document.querySelectorAll(".slide"));
+  var ids = slides.map(function (s) { return s.id; });
+  var stage = document.getElementById("stage");
+  var dotsBox = document.getElementById("dots");
+  var prev = document.getElementById("prev"), next = document.getElementById("next");
+  var count = document.getElementById("count");
+  var menuLinks = [].slice.call(document.querySelectorAll(".menu a[data-go]"));
+  var hint = document.getElementById("hint"), nextLabel = document.getElementById("nextlabel");
+  var cur = -1, lockUntil = 0;
+
+  slides.forEach(function (s, i) {
+    var d = document.createElement("button");
+    d.type = "button"; d.className = "dot";
+    d.setAttribute("aria-label", "Go to " + s.getAttribute("aria-label"));
+    d.addEventListener("click", function () { show(i); });
+    dotsBox.appendChild(d);
+  });
+  var dots = [].slice.call(dotsBox.children);
+
+  function show(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i === cur) return;
+    slides[i].scrollTop = 0;
+    slides.forEach(function (s, k) {
+      s.classList.toggle("active", k === i);
+      s.classList.toggle("before", k < i);
+      s.classList.toggle("after", k > i);
+      if (k === i) s.removeAttribute("inert"); else s.setAttribute("inert", "");
+      s.setAttribute("aria-hidden", k !== i);
+    });
+    dots.forEach(function (d, k) { d.classList.toggle("active", k === i); });
+    menuLinks.forEach(function (a) { a.classList.toggle("active", +a.dataset.go === i); });
+    var last = i === slides.length - 1;
+    prev.disabled = i === 0;
+    nextLabel.textContent = last ? "back to start" : "next: " + slides[i + 1].getAttribute("aria-label").toLowerCase();
+    next.setAttribute("aria-label", last ? "Back to the first section" : "Next section");
+    if (cur !== -1) hint.classList.add("gone");
+    count.textContent = (i + 1) + " / " + slides.length;
+    if (cur !== -1) { try { history.replaceState(null, "", "#" + ids[i]); } catch (e) {} }
+    cur = i;
+    lockUntil = Date.now() + 800;
+  }
+
+  menuLinks.forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); show(+a.dataset.go); });
+  });
+  prev.addEventListener("click", function () { show(cur - 1); });
+  next.addEventListener("click", function () { show(cur === slides.length - 1 ? 0 : cur + 1); });
+  hint.addEventListener("click", function () { show(cur + 1); });
+
+  // Keyboard
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") show(cur + 1);
+    if (e.key === "ArrowLeft") show(cur - 1);
+  });
+
+  // Mouse wheel / trackpad: scroll inside a slide first, then move to the next one at the edge
+  stage.addEventListener("wheel", function (e) {
+    if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    var now = Date.now(), s = slides[cur];
+    if (now < lockUntil) { lockUntil = Math.max(lockUntil, now + 250); e.preventDefault(); return; }
+    var atBottom = s.scrollTop + s.clientHeight >= s.scrollHeight - 2;
+    var atTop = s.scrollTop <= 0;
+    if (e.deltaY > 15 && atBottom && cur < slides.length - 1) { e.preventDefault(); show(cur + 1); }
+    else if (e.deltaY < -15 && atTop && cur > 0) { e.preventDefault(); show(cur - 1); }
+  }, { passive: false });
+
+  // Touch swipe (horizontal)
+  var tx = 0, ty = 0;
+  stage.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? cur + 1 : cur - 1);
+  }, { passive: true });
+
+  // Start on the section named in the URL, if any
+  window.addEventListener("hashchange", function () {
+    var i = ids.indexOf(location.hash.slice(1)); if (i > -1) show(i);
+  });
+  var start = ids.indexOf(location.hash.slice(1));
+  show(start > -1 ? start : 0);
+</script>
+</body>
+</html>
