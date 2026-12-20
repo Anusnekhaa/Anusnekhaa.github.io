@@ -114,12 +114,13 @@
   .dot.active { width: 1.6rem; background: var(--accent); }
 
   @media (max-width: 640px) {
-    .profile { float: none; margin: 0 auto 1.5rem; width: min(270px, 80%); }
-    .pub { grid-template-columns: 1fr; gap: .5rem; }
-    .badge { width: fit-content; padding: .2rem .8rem; }
-    h1 { font-size: 2.1rem; }
-    .ctrl { grid-template-columns: 1fr; justify-items: center; }
-    .ctrl .copy, .ctrl .count { display: none; }
+  .profile { float: none; margin: 0 auto 1.5rem; width: min(270px, 80%); }
+  .profile figcaption { text-align: center; }   /* Chennai, India */
+  h1 { font-size: 2.1rem; text-align: center; } /* name */
+  .pub { grid-template-columns: 1fr; gap: .5rem; }
+  .badge { width: fit-content; padding: .2rem .8rem; }
+  .ctrl { grid-template-columns: 1fr; justify-items: center; }
+  .ctrl .copy, .ctrl .count { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .slide, .dot { transition: none; } }
 </style>
